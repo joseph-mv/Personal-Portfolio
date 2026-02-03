@@ -123,6 +123,16 @@ export const siteContent = {
     heading: "Get In Touch",
     description:
       "I’m open to new opportunities, collaborations, and interesting engineering problems. Feel free to reach out if you’d like to work together or have a question.",
+    formLabels: {
+      name: "Name",
+      email: "Email",
+      message: "Message",
+    },
+    formSubmitText: "Send Message",
+    formErrors: {
+      required: "This field is required",
+      invalidEmail: "Please enter a valid email address",
+    },
     emailLabel: "Email",
     emailAddress: "your.email@example.com",
     socialLinks: [

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactLink } from "@/components/contact/ContactLink";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
@@ -14,6 +15,10 @@ export default function ContactPage() {
   return (
     <Section className="space-y-12">
       <PageHeader title={siteContent.contact.heading} description={siteContent.contact.description} />
+
+      <section aria-label="Contact form" className="space-y-6">
+        <ContactForm />
+      </section>
 
       <section aria-label="Contact links" className="space-y-6">
         <dl className="space-y-5 rounded-xl border border-border bg-card p-6">
