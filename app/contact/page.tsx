@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+
+import { ContactLink } from "@/components/contact/ContactLink";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Section } from "@/components/layout/Section";
+import { siteContent } from "@/content/siteContent";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: siteContent.contact.description,
+};
+
+export default function ContactPage() {
+  return (
+    <Section className="space-y-12">
+      <PageHeader title={siteContent.contact.heading} description={siteContent.contact.description} />
+
+      <section aria-label="Contact links" className="space-y-6">
+        <dl className="space-y-5 rounded-xl border border-border bg-card p-6">
+          <ContactLink
+            label={siteContent.contact.emailLabel}
+            href={`mailto:${siteContent.contact.emailAddress}`}
+            value={siteContent.contact.emailAddress}
+          />
+          {siteContent.contact.socialLinks.map((link) => (
+            <ContactLink key={link.href} label={link.label} href={link.href} value={link.href} />
+          ))}
+        </dl>
+      </section>
+    </Section>
+  );
+}
+
