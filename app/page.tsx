@@ -74,18 +74,60 @@ export default function HomePage() {
         )}
       </div>
 
-      <section aria-label="Primary tech stack">
-        <h2 className="text-sm font-semibold text-foreground">Primary tech stack</h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {siteContent.profile.primaryTechStack.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-foreground"
-            >
-              {item}
-            </li>
+      <section aria-label="Experience Roadmap" className="space-y-6">
+        <h2 className="text-xl font-semibold text-foreground">Experience</h2>
+        <div className="relative space-y-8 pl-8">
+          <div className="absolute left-0 top-2 bottom-0 w-0.5 bg-border" />
+          {siteContent.home.experienceRoadmap.map((exp, index) => (
+            <div key={index} className="relative">
+              <div className="absolute -left-8 top-1 size-3 rounded-full border-2 border-foreground bg-background" />
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-foreground">{exp.company}</h3>
+                <p className="text-sm text-foreground">{exp.position}</p>
+                <p className="text-sm text-muted-foreground">{exp.timeline}</p>
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
+      </section>
+
+      <section aria-label="Skills & Technologies" className="space-y-6">
+        <h2 className="text-xl font-semibold text-foreground">Skills & Technologies</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {siteContent.home.skillsCategories.map((category) => (
+            <div key={category.category} className="space-y-3">
+              <h3 className="text-sm font-semibold text-foreground">{category.category}</h3>
+              <ul className="space-y-2">
+                {category.skills.map((skill) => (
+                  <li key={skill} className="text-sm text-muted-foreground">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Featured Projects" className="space-y-6">
+        <h2 className="text-xl font-semibold text-foreground">Projects</h2>
+        <div className="space-y-6">
+          {siteContent.home.featuredProjects.map((project) => (
+            <div key={project.name} className="space-y-2">
+              <h3 className="text-base font-semibold text-foreground">{project.name}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {project.techStack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="text-sm text-muted-foreground"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     </Section>
   );

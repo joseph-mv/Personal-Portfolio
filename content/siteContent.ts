@@ -25,6 +25,22 @@ export type EmphasisTextPart = {
   readonly emphasis?: boolean;
 };
 
+export type ExperienceRoadmapItem = {
+  readonly company: string;
+  readonly position: string;
+  readonly timeline: string;
+};
+
+export type SkillCategory = {
+  readonly category: string;
+  readonly skills: readonly string[];
+};
+
+export type FeaturedProject = {
+  readonly name: string;
+  readonly techStack: readonly string[];
+};
+
 export type Profile = {
   readonly fullName: string;
   readonly professionalTitle: string;
@@ -85,6 +101,54 @@ export const siteContent = {
         text: ", a no-code workflow platform, where I build reliable workflow builders, validation systems, and scalable frontend architecture using React, Next.js, and Redux.",
       },
     ] satisfies readonly EmphasisTextPart[],
+    experienceRoadmap: [
+      {
+        company: "Ealsuite",
+        position: "Software Developer",
+        timeline: "Oct 2022 – Feb 2024",
+      },
+      {
+        company: "Chegg India & Photomath",
+        position: "Problem Solver",
+        timeline: "Oct 2022 – Feb 2024",
+      },
+    ] satisfies readonly ExperienceRoadmapItem[],
+    skillsCategories: [
+      {
+        category: "Frontend",
+        skills: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS"],
+      },
+      {
+        category: "Backend",
+        skills: ["Node.js", "Express.js", "Python", "Django", "FastAPI"],
+      },
+      {
+        category: "Database",
+        skills: ["MongoDB", "SQL / MySQL"],
+      },
+      {
+        category: "Mobile",
+        skills: ["React Native", "Flutter"],
+      },
+      {
+        category: "Tools & Others",
+        skills: ["Redux", "REST APIs", "Git & GitHub", "AWS", "Firebase"],
+      },
+    ] satisfies readonly SkillCategory[],
+    featuredProjects: [
+      {
+        name: "TripTide",
+        techStack: ["React", "Node.js", "MongoDB", "Redux"],
+      },
+      {
+        name: "DailyDo",
+        techStack: ["React", "TypeScript", "IndexedDB"],
+      },
+      {
+        name: "Habit Tracker",
+        techStack: ["React Native"],
+      },
+    ] satisfies readonly FeaturedProject[],
   },
   about: {
     heading: "About Me",
