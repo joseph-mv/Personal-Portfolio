@@ -73,7 +73,11 @@ export default function RootLayout({
 
         <footer className="border-t border-border">
           <Container className="py-8 text-sm text-muted-foreground">
-            <p>{siteContent.footer.textTemplate.replace("{YEAR}", String(year))}</p>
+            <p>
+              {siteContent.footer.textTemplate
+                .replace("{YEAR}", String(year))
+                .replace("{NAME}", siteContent.profile.fullName)}
+            </p>
             <p className="mt-1">{siteContent.footer.note}</p>
           </Container>
         </footer>
